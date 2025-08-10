@@ -1,0 +1,148 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "title": "🌟 Merhaba Dünya",
+      "description": "Python'da ilk programınızı yazın ve ekrana bir mesaj yazdırın",
+      "level": 1,
+      "difficulty": 1,
+      "category": "Temel",
+      "sampleCode": "# İlk Python programınız\n# Ekrana 'Merhaba Dünya!' yazdırın\nprint('Merhaba Dünya!')",
+      "expectedOutput": "Merhaba Dünya!",
+      "hint": "print() fonksiyonu kullanarak metni yazdırabilirsiniz. Metni tırnak içinde yazın.",
+      "points": 10
+    },
+    {
+      "id": 2,
+      "title": "🔢 Basit Matematik",
+      "description": "İki sayının toplamını hesaplayın ve sonucu yazdırın",
+      "level": 1,
+      "difficulty": 1,
+      "category": "Matematik",
+      "sampleCode": "# İki sayının toplamını hesaplayın\na = 5\nb = 3\n# Toplamı hesaplayın ve yazdırın\nsonuc = a + b\nprint(sonuc)",
+      "expectedOutput": "8",
+      "hint": "Değişken tanımlayıp + operatörü kullanabilirsiniz. Sonucu print() ile yazdırmayı unutmayın.",
+      "points": 15
+    },
+    {
+      "id": 3,
+      "title": "💭 Değişkenler ve Metinler",
+      "description": "Değişken tanımlama ve f-string kullanarak çıktı formatlaması",
+      "level": 1,
+      "difficulty": 2,
+      "category": "Değişkenler",
+      "sampleCode": "# Değişkenler ile çalışma\nisim = 'Python'\nyas = 30\n# f-string kullanarak formatlanmış çıktı\nprint(f'Merhaba, ben {isim} ve {yas} yaşındayım')",
+      "expectedOutput": "Merhaba, ben Python ve 30 yaşındayım",
+      "hint": "f-string formatını kullanarak değişkenleri metinle birleştirebilirsiniz. f'metin {değişken}' şeklinde yazın.",
+      "points": 20
+    },
+    {
+      "id": 4,
+      "title": "🔄 Basit Döngü",
+      "description": "For döngüsü kullanarak 1'den 5'e kadar sayıları yazdırın",
+      "level": 2,
+      "difficulty": 2,
+      "category": "Döngüler",
+      "sampleCode": "# 1'den 5'e kadar sayıları yazdırın\n# range() fonksiyonu ve for döngüsü kullanın\nfor i in range(1, 6):\n    print(i)",
+      "expectedOutput": "1\n2\n3\n4\n5",
+      "hint": "range(1, 6) fonksiyonu 1'den 5'e kadar sayıları verir. for döngüsü ile her birini yazdırın.",
+      "points": 25
+    },
+    {
+      "id": 5,
+      "title": "❓ Koşul Kontrolü",
+      "description": "Bir sayının çift mi tek mi olduğunu kontrol edin",
+      "level": 2,
+      "difficulty": 3,
+      "category": "Koşullar",
+      "sampleCode": "# Sayının çift/tek kontrolü\nsayi = 4\n# Modulo operatörü ile çift/tek kontrolü\nif sayi % 2 == 0:\n    print('Çift')\nelse:\n    print('Tek')",
+      "expectedOutput": "Çift",
+      "hint": "% (modulo) operatörü sayının 2'ye bölümünden kalanı verir. Kalan 0 ise sayı çifttir.",
+      "points": 30
+    },
+    {
+      "id": 6,
+      "title": "📝 Liste İşlemleri",
+      "description": "Bir liste oluşturun ve tüm elemanlarını yazdırın",
+      "level": 2,
+      "difficulty": 2,
+      "category": "Listeler",
+      "sampleCode": "# Liste oluşturma ve yazdırma\nmeyveler = ['elma', 'muz', 'çilek']\n# Her meyveyi ayrı satırda yazdırın\nfor meyve in meyveler:\n    print(meyve)",
+      "expectedOutput": "elma\nmuz\nçilek",
+      "hint": "Liste elemanlarını for döngüsü ile tek tek yazdırabilirsiniz.",
+      "points": 25
+    },
+    {
+      "id": 7,
+      "title": "🧮 Fonksiyon Tanımlama",
+      "description": "İki sayıyı çarpan bir fonksiyon yazın",
+      "level": 3,
+      "difficulty": 3,
+      "category": "Fonksiyonlar",
+      "sampleCode": "# Çarpma fonksiyonu tanımlayın\ndef carp(a, b):\n    return a * b\n\n# Fonksiyonu kullanın\nsonuc = carp(6, 7)\nprint(sonuc)",
+      "expectedOutput": "42",
+      "hint": "def anahtar kelimesi ile fonksiyon tanımlayın. return ile sonucu döndürün.",
+      "points": 35
+    },
+    {
+      "id": 8,
+      "title": "🔤 String İşlemleri",
+      "description": "Bir metni büyük harfe çevirin",
+      "level": 2,
+      "difficulty": 2,
+      "category": "Metinler",
+      "sampleCode": "# Metni büyük harfe çevirme\nmetin = 'merhaba dünya'\n# upper() metodunu kullanın\nbuyuk_metin = metin.upper()\nprint(buyuk_metin)",
+      "expectedOutput": "MERHABA DÜNYA",
+      "hint": "String'lerin upper() metodu tüm harfleri büyük harfe çevirir.",
+      "points": 20
+    },
+    {
+      "id": 9,
+      "title": "🔍 Liste Elemanı Bulma",
+      "description": "Bir listede belirli bir elemanın olup olmadığını kontrol edin",
+      "level": 3,
+      "difficulty": 3,
+      "category": "Listeler",
+      "sampleCode": "# Liste elemanı arama\nsayilar = [1, 2, 3, 4, 5]\naranacak = 3\n\n# in operatörü ile kontrol\nif aranacak in sayilar:\n    print('Bulundu')\nelse:\n    print('Bulunamadı')",
+      "expectedOutput": "Bulundu",
+      "hint": "'in' operatörü ile bir elemanın listede olup olmadığını kontrol edebilirsiniz.",
+      "points": 30
+    },
+    {
+      "id": 10,
+      "title": "🎯 While Döngüsü",
+      "description": "While döngüsü ile 0'dan 3'e kadar sayıları yazdırın",
+      "level": 3,
+      "difficulty": 3,
+      "category": "Döngüler",
+      "sampleCode": "# While döngüsü ile sayma\ni = 0\nwhile i <= 3:\n    print(i)\n    i += 1",
+      "expectedOutput": "0\n1\n2\n3",
+      "hint": "While döngüsü koşul doğru olduğu sürece çalışır. Sayacı artırmayı unutmayın!",
+      "points": 35
+    },
+    {
+      "id": 11,
+      "title": "📊 Sözlük (Dictionary) Kullanımı",
+      "description": "Bir sözlük oluşturun ve bir değeri yazdırın",
+      "level": 3,
+      "difficulty": 3,
+      "category": "Sözlükler",
+      "sampleCode": "# Sözlük oluşturma ve kullanma\nkisi = {\n    'isim': 'Ahmet',\n    'yas': 25,\n    'sehir': 'İstanbul'\n}\n\n# Sözlükten değer alma\nprint(kisi['isim'])",
+      "expectedOutput": "Ahmet",
+      "hint": "Sözlük anahtarları köşeli parantez içinde kullanılır: sozluk['anahtar']",
+      "points": 40
+    },
+    {
+      "id": 12,
+      "title": "🔄 Döngü ve Koşul Birlikte",
+      "description": "1'den 10'a kadar olan çift sayıları yazdırın",
+      "level": 3,
+      "difficulty": 4,
+      "category": "Karmaşık",
+      "sampleCode": "# 1'den 10'a kadar çift sayıları bulma\nfor i in range(1, 11):\n    if i % 2 == 0:\n        print(i)",
+      "expectedOutput": "2\n4\n6\n8\n10",
+      "hint": "For döngüsü ve if koşulunu birleştirin. Modulo operatörü ile çift sayıları bulun.",
+      "points": 45
+    }
+  ]
+}

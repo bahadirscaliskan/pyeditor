@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Kod Editörü - Oyunlaştırma Platformu</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Pyodide CDN -->
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.24.1/full/pyodide.js"></script>
+</head>
+<body>
+    <!-- Üst Çubuk -->
+    <header class="header">
+        <div class="header-left">
+            <h1>🐍 Python Editörü</h1>
+            <div class="pyodide-status" id="pyodideStatus">
+                <span class="status-text">Python yükleniyor...</span>
+                <div class="loading-spinner"></div>
+            </div>
+        </div>
+        
+        <div class="header-center">
+            <div class="level-display">
+                <span class="level-label">Seviye</span>
+                <span class="level-number" id="levelNumber">1</span>
+                <span class="level-badge" id="levelBadge">Çaylak</span>
+                <div class="level-progress">
+                    <div class="level-bar" id="levelBar"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <div class="score-display">
+                <span class="score-label">🧮</span>
+                <span class="score-value" id="scoreValue">0</span>
+                <span class="badge-new-points" id="newPointsBadge" style="display:none;">+0</span>
+            </div>
+            <button class="map-btn" id="mapBtn" type="button" onclick="window.pythonEditor && window.pythonEditor.openMapModal()">🗺️ Harita</button>
+            <button class="map-btn" id="exportLogsBtn">📥 Log İndir</button>
+            <button class="theme-toggle" id="themeToggle">🌗</button>
+            <button class="profile-btn">👤</button>
+            <button class="help-btn">❓</button>
+        </div>
+    </header>
+
+    <!-- Ana İçerik -->
+    <main class="main-container">
+        <!-- Sol Panel: Görevler -->
+        <aside class="tasks-panel">
+            <div class="panel-header">
+                <h2>📋 Görevler</h2>
+                <div class="progress-summary">
+                    <span id="completedTasks">0</span> / <span id="totalTasks">0</span> tamamlandı
+                </div>
+                <div class="daily-summary" id="dailySummary">Bugün: 0✓ / 0 deneme</div>
+            </div>
+            <div class="tasks-list" id="tasksList">
+                <!-- Görevler dinamik olarak buraya yüklenecek -->
+                <div class="task-loading">Görevler yükleniyor...</div>
+            </div>
+        </aside>
+
+        <!-- Orta Panel: Editör -->
+        <section class="editor-panel">
+            <div class="panel-header">
+                <div class="task-info">
+                    <h3 id="currentTaskTitle">Görev seçin</h3>
+                    <p id="currentTaskDescription">Sol panelden bir görev seçerek başlayın</p>
+                </div>
+            </div>
+            
+            <div class="editor-container">
+                <textarea 
+                    id="codeEditor" 
+                    class="code-editor" 
+                    placeholder="# Python kodunuzu buraya yazın...
+print('Merhaba Dünya!')"
+                    spellcheck="false"
+                ></textarea>
+            </div>
+            
+            <div class="editor-controls">
+                <button class="control-btn run-btn" id="runBtn">
+                    <span class="btn-icon">▶️</span>
+                    Çalıştır
+                </button>
+                <button class="control-btn reset-btn" id="resetBtn">
+                    <span class="btn-icon">🔄</span>
+                    Sıfırla
+                </button>
+                <button class="control-btn hint-btn" id="hintBtn">
+                    <span class="btn-icon">💡</span>
+                    İpucu
+                </button>
+            </div>
+        </section>
+
+        <!-- Sağ Panel: Çıktı -->
+        <section class="output-panel">
+            <div class="panel-header">
+                <h3>📤 Çıktı</h3>
+                <button class="clear-output-btn" id="clearOutputBtn">🗑️</button>
+            </div>
+            
+            <div class="output-container">
+                <div class="output-content" id="outputContent">
+                    <div class="welcome-message">
+                        Python runtime hazır olduğunda kodunuzu çalıştırabilirsiniz.
+                    </div>
+                </div>
+                
+                <div class="error-content" id="errorContent" style="display: none;">
+                    <!-- Hata mesajları buraya gelecek -->
+                </div>
+                
+                <div class="comparison-content" id="comparisonContent" style="display: none;">
+                    <!-- Beklenen vs Alınan çıktı karşılaştırması -->
+                </div>
+            </div>
+            
+            <div class="feedback-area" id="feedbackArea">
+                <!-- Başarı/hata geri bildirimleri buraya gelecek -->
+            </div>
+
+            <div class="solution-area" id="solutionArea">
+                <button class="solution-btn" id="showSolutionBtn" disabled>🧩 Çözümü Göster</button>
+                <div class="solution-card" id="solutionCard" style="display:none;">
+                    <div class="solution-header">Çözüm</div>
+                    <pre class="code-block" id="solutionCode"></pre>
+                    <div class="solution-actions">
+                        <button class="copy-btn" id="copySolutionBtn">Kopyala</button>
+                    </div>
+                    <div class="solution-steps" id="solutionSteps"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Konfeti Animasyonu için Canvas -->
+    <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+
+    <!-- Görev Haritası Modalı -->
+    <div class="modal" id="mapModal" style="display:none;">
+        <div class="modal-backdrop" id="mapModalBackdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🗺️ Görev Haritası</h3>
+                <button class="modal-close" id="mapModalClose">✖</button>
+            </div>
+            <div class="modal-body">
+                <div id="mapGrid" class="map-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script type="module" src="script.js"></script>
+</body>
+</html>
